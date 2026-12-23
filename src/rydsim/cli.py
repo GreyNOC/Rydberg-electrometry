@@ -359,7 +359,7 @@ def cmd_cosite(args) -> int:
             result={
                 "LO operating point": f"{e_lo:.6g} V/m",
                 "NEF, no interferer": f"{conv.op.nef / 100 * 1e9:.4g} nV/cm/rtHz",
-                "instantaneous bandwidth (resolvent, Doppler-free)": f"{ibw:.4g} Hz",
+                "instantaneous bandwidth (first 3 dB point)": f"{ibw:.4g} Hz",
                 "interferer / signal offsets": f"{f_i:.6g} Hz / {f_s:.6g} Hz",
                 "weak-interferer desensitization law": law_txt,
                 "1 dB blocking level": fmt(b1),
@@ -410,8 +410,9 @@ def cmd_cosite(args) -> int:
                 "Rydberg RF transition as the LO (co-channel). Out-of-band "
                 "interferers beyond the atomic response bandwidth are refused, "
                 "not modeled: they need a time-domain / Floquet OBE solver.",
-                "IBW from the single-velocity-class OBE resolvent; Doppler "
-                "averaging of the response bandwidth is not applied.",
+                "The quasi-static error law was measured against the single-"
+                "velocity-class Floquet solver; for hot vapor it is applied "
+                "to the Doppler-averaged bandwidth as an assumption.",
                 "Noise budget is shot + RIN + detector at the interferer-"
                 "shifted mean probe power; laser frequency noise is omitted "
                 "here (included in objective.evaluate, not in this command).",

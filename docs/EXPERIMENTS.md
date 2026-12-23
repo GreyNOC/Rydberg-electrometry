@@ -8,8 +8,9 @@ contribution to the field.
 **Read this first.** The predictions below are stated *in advance* and are
 falsifiable. That is the point. If an experiment returns something outside the
 stated band, the simulator is wrong and the finding must be retracted — this
-program has already retracted one finding (`findings/d3-trade-law-*`) for
-exactly that reason. Do not adjust the prediction after seeing data.
+program has already retracted three (both early `findings/d3-trade-law-*`
+versions and `findings/reanalysis-nist-*`) after its own checks, before any
+experiment was run. Do not adjust the prediction after seeing data.
 
 **Convention warning.** Rydberg electrometry is riddled with ±3 dB traps:
 amplitude vs RMS field, one-sided vs two-sided PSD, RBW vs ENBW, and
@@ -250,10 +251,12 @@ rows as order-of-magnitude only unless your detector floor is characterised.
 **Cost: roughly $120 000 – $250 000 for a full build, or a collaboration with
 an existing Rydberg group. Time: months.**
 
-This is the one that matters. Our central finding is that **the
-sensitivity–bandwidth trade is weak** — α ≈ 0.18, where the folklore
-constant-product law needs α ≈ 1. As far as this program's literature audit can
-establish, *nobody has published a sensitivity–bandwidth curve measured within
+This is the one that matters. **The predictions in this tier were replaced on
+2026-12-23, before any measurement.** The earlier set (α ≈ 0.18, bandwidth up to
+77 MHz) used the bandwidth of motionless atoms and is withdrawn; see
+`findings/d3-trade-law-v3-c8b264fe72bb4b7b`. What needs measuring is the full
+NEF(δ) curve as coupling power changes. As far as this program's literature
+audit can establish, *nobody has published a sensitivity–bandwidth curve measured within
 a single apparatus by varying one parameter.* The published "frontier" is
 assembled from incomparable points across different labs, species, transitions
 and bandwidth definitions.
@@ -310,28 +313,37 @@ laser-safety officer.
 6. **NOW VARY ONE PARAMETER.** Change the coupling Rabi frequency Ω_c by
    varying coupling power, and repeat steps 4–5 at each setting. Ω_c ∝ √P, so
    calibrate it from the observed AT splitting rather than assuming.
-7. **Plot** NEF against IBW on log–log axes and fit the slope above the NEF
-   minimum.
+7. **Plot** the full response against δ at every coupling setting, well past
+   the first 3 dB point. Do not reduce it to one bandwidth: the model predicts
+   dips and recoveries that a single number hides.
 
 ### Predictions (Rb-87 60D₅/₂ → 61P₃/₂, 300 K, 5 cm cell)
 
-| Ω_c/2π | Predicted NEF | Predicted IBW |
-|---|---|---|
-| 3 MHz | 0.68 nV/cm/√Hz | 6.2 MHz |
-| 6 MHz | 0.47 | 12.8 |
-| 13 MHz | **0.42 (minimum)** | 21.7 |
-| 25 MHz | 0.44 | 41.8 |
-| 46 MHz | 0.53 | 76.9 |
+100 kHz Rydberg dephasing, no transit broadening, LO re-optimized per row.
+
+| Ω_c/2π | Predicted NEF | First 3 dB point | Largest response beyond it, relative to DC |
+|---|---|---|---|
+| 3 MHz | 0.68 nV/cm/√Hz | 2.2 MHz | 0.70 |
+| 6 MHz | 0.45 | 4.7 | 0.71 |
+| 13 MHz | 0.39 | 1.8 | 1.08 |
+| 25 MHz | **0.38 (minimum)** | 1.7 | 1.36 |
+| 46 MHz | 0.40 | 1.7 | 1.63 |
 
 **The three falsifiable claims, in order of importance:**
 
-1. **NEF is U-shaped in Ω_c, with an interior minimum near 13 MHz.**
-   Falsified if NEF decreases monotonically across the whole accessible range.
-2. **The trade branch is weak: α ≈ 0.18.** A 3.55× bandwidth increase should
-   cost only 1.26× in sensitivity. **Falsified if α ≳ 0.5**, and decisively so
-   if α ≈ 1 (the folklore constant-product law).
-3. **The minimum's location scales predictably** with Γ_e and Rydberg
-   dephasing, not with atom number.
+1. **Coupling power does not buy bandwidth.** The first 3 dB point stays in the
+   low-MHz range from 3 to 46 MHz of coupling. **Falsified if** it grows roughly
+   in proportion to Ω_c, which is what motionless atoms would do.
+2. **The response recovers above its first dip.** At Ω_c/2π ≳ 13 MHz the
+   response at some δ beyond the first 3 dB point exceeds its low-δ value.
+   Falsified if it rolls off monotonically.
+3. **NEF is U-shaped in Ω_c.** The minimum is shallow and its position depends
+   on optical depth (about 22 MHz here, about 95 MHz in a 2 mm cell), so only
+   the shape is claimed. Falsified if NEF decreases monotonically across the
+   whole accessible range.
+
+The bandwidth depends strongly on dephasing and on transit time, both set by
+the apparatus. Measure them and rerun the model before comparing numbers.
 
 ### Read this before comparing absolute numbers
 
@@ -343,12 +355,8 @@ on-resonance probe. It omits laser frequency noise, servo residuals, cell
 etalon effects, and RF field inhomogeneity — and two systematics remain
 *unbounded* in the model (RF internal field, radiation trapping; see spec 10).
 
-**The transferable claim is the exponent and the optimum's existence, not the
-scale.** That is the whole thesis of a laboratory-less program: absolute
-sensitivities are hostage to uncalibrated parameters, while relative structure
-survives. An experiment that finds α ≈ 0.18 while measuring 10 nV/cm/√Hz
-absolute *confirms* our finding. One that finds α ≈ 1 refutes it, regardless of
-the absolute level.
+**The transferable claims are the shape of the response and how it changes with
+coupling, not the absolute NEF.**
 
 ### Tier 3 add-on — co-site blocking (campaign T3)
 

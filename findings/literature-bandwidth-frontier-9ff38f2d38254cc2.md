@@ -1,3 +1,13 @@
+> **CORRECTED 2026-12-23.** "The four papers defining the sensitivity axis
+> state NO instantaneous bandwidth" is wrong for one of them. Tu et al.,
+> Sci. Adv. 10, eads0683 (arXiv:2307.15617) states a 2.3 MHz instantaneous
+> bandwidth beside its 10.0 nV/cm/rtHz. The caveats "No IBW exists for ANY
+> high-sensitivity result" and "the within-shot atomic response bandwidth is
+> unmeasured" fall with it. The other three papers were not re-checked. The
+> correlation and hull statistics exclude this point and have not been
+> recomputed. The two mentions below of RydSim's alpha ~ 0.18 and of
+> extracting a trade exponent from the NIST figure rest on retracted findings.
+
 # Finding: The Rydberg sensitivity-bandwidth trade-off has never been measured; the published 'frontier' is a hull-construction artifact
 
 *GreyNOC RydSim 0.2.0 · 2026-08-11T21:07:09+00:00 · config `9ff38f2d38254cc2` · python 3.11.9 / Windows 10*

@@ -277,7 +277,7 @@ def test_cli_cosite_writes_finding(tmp_path, monkeypatch, capsys):
 
 @pytest.mark.parametrize("extra,msg", [
     (["--interferer-offset-khz", "5000"], "Floquet"),
-    (["--signal-offset-khz", "100", "--interferer-offset-khz", "50"],
+    (["--signal-offset-khz", "50", "--interferer-offset-khz", "25"],
      "harmonic"),
 ])
 def test_cli_cosite_refuses_invalid_physics(capsys, extra, msg):

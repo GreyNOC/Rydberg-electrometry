@@ -35,5 +35,6 @@
   "created_utc": "2026-08-11T21:21:56+00:00",
   "rydsim_version": "0.2.0",
   "config_hash": "8ccdcf36427aa93a",
-  "environment": "python 3.11.9 / Windows 10"
+  "environment": "python 3.11.9 / Windows 10",
+  "retracted": "2026-12-23: the exponent is log(2)/log(80), fixed by the band-edge definition and the chosen reference frequency; it is a roll-off of one sensor, not a sensitivity-bandwidth trade, so the 42x comparison is withdrawn. Values quoted from arXiv:2509.20632 stand."
 }

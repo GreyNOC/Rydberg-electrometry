@@ -99,12 +99,14 @@ def instantaneous_bandwidth_hz(cfg: "LadderConfig", e_lo: float,
                                e_to_omega: float) -> float:
     """3 dB atomic response bandwidth [Hz] at the LO operating point.
 
-    OBE resolvent H(delta) of the 4-level ladder at Omega_RF = E_LO d/hbar,
-    the same construction objective.evaluate() uses. Doppler-free: thermal
-    averaging is not applied to the resolvent, so for hot vapor this is the
-    single-velocity-class bandwidth (stated as a caveat on every finding).
+    Averaged over the same thermal ensemble as the transfer curve when
+    cfg.doppler; otherwise the OBE resolvent of the single velocity class.
     """
     from .lindblad import LadderSystem, ibw_3db
+    from .response import SCAN_MAX_HZ, response_bandwidth
+
+    if cfg.doppler:
+        return response_bandwidth(cfg, e_lo * e_to_omega).f_3db_hz
 
     sys_ = LadderSystem(
         omegas=[cfg.omega_probe, cfg.omega_coupling, e_lo * e_to_omega],
@@ -114,7 +116,7 @@ def instantaneous_bandwidth_hz(cfg: "LadderConfig", e_lo: float,
         transit=cfg.transit,
     )
     tau = 2 * np.pi
-    return float(ibw_3db(sys_, 3, delta_max=tau * 100e6) / tau)
+    return float(ibw_3db(sys_, 3, delta_max=tau * SCAN_MAX_HZ) / tau)
 
 
 def require_no_spur_collision(signal_offset_hz: float,

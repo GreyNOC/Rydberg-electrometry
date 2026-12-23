@@ -6,7 +6,28 @@ versions may change interfaces).
 
 ## [Unreleased]
 
+### Fixed
+- **Instantaneous bandwidth ignored atomic motion.** `objective.evaluate()` and
+  `cosite` reported the bandwidth of the zero-velocity class beside a
+  Doppler-averaged NEF, contrary to spec 08 §2.3, overstating hot-vapor
+  bandwidth by up to ~50x at strong coupling. Both now use
+  `rydsim.response`. **Every previously reported vapor IBW is affected.**
+- The bandwidth search stopped at 100 MHz and rejected designs beyond it, which
+  D3 v2 reported as a physical feasibility edge. The limit is now 1 GHz.
+
+### Retracted
+- `d3-trade-law-v2`: superseded by `d3-trade-law-v3`.
+- `reanalysis-nist-trade-exponent`: the exponent and the 42x comparison.
+
+### Corrected
+- `literature-bandwidth-frontier`: Sci. Adv. 2024 does state a bandwidth.
+- `t3-cosite`: bandwidth 9.8 -> 3.82 MHz; no other figure changes.
+- `docs/EXPERIMENTS.md` Tier 3 predictions replaced.
+
 ### Added
+- `rydsim.response` — closed-form Doppler average of the complex beat response,
+  checked against velocity quadrature of the full Lindblad response.
+- `Evaluation.ibw_revival` — largest |H|/|H(0)| beyond the first 3 dB point.
 - `rydsim.cosite` and `rydsim cosite` — campaign T3, first deliverable: a
   weak hidden signal beside a strong co-channel interferer. Phase-averaged
   small-signal gain under the interferer (desensitization / blocking), the

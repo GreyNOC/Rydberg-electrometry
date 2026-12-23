@@ -120,5 +120,6 @@
   "created_utc": "2026-11-25T01:40:49+00:00",
   "rydsim_version": "0.2.0",
   "config_hash": "75df1de4cd4322db",
-  "environment": "python 3.13.18 / Linux 6.18.44-fc-v880"
+  "environment": "python 3.13.18 / Linux 6.18.44-fc-v880",
+  "corrected": "2026-12-23: instantaneous bandwidth is 3.82 MHz when Doppler-averaged, not 9.795 MHz (zero-velocity class). Offsets remain inside the 0.02 x IBW gate; no other figure changes."
 }

@@ -1,3 +1,8 @@
+> **CORRECTED 2026-12-23: the bandwidth line only.** 9.795 MHz is the
+> zero-velocity value; averaged over the 300 K vapor it is 3.82 MHz. The
+> 50 kHz interferer offset is still inside the 0.02 x IBW validity limit
+> (76 kHz), and every blocking, NEF and spur figure is unchanged on re-run.
+
 # Finding: T3 co-site: hidden signal beside a strong interferer [rb87-default-1000ea0]
 
 *GreyNOC RydSim 0.2.0 · 2026-11-25T01:40:49+00:00 · config `75df1de4cd4322db` · python 3.13.18 / Linux 6.18.44-fc-v880*

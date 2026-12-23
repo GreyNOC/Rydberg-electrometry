@@ -37,5 +37,6 @@
   "created_utc": "2026-08-11T21:07:09+00:00",
   "rydsim_version": "0.2.0",
   "config_hash": "9ff38f2d38254cc2",
-  "environment": "python 3.11.9 / Windows 10"
+  "environment": "python 3.11.9 / Windows 10",
+  "corrected": "2026-12-23: arXiv:2307.15617 (Sci. Adv. 10, eads0683) states a 2.3 MHz instantaneous bandwidth, so the claim that none of the four sensitivity papers states one is wrong. Statistics exclude this point and were not recomputed; the other three papers were not re-checked. References to RydSim alpha ~ 0.18 rest on a retracted finding."
 }
