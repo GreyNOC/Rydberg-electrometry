@@ -148,7 +148,9 @@ IBW: f_3dB = δ_3dB/2π  with  |H(δ_3dB)| = |H(0)|/√2
 
 Doppler vapor: average the *complex* H(δ; v) over the velocity distribution with
 detunings Δ_p → Δ_p − k_p v, Δ_c → Δ_c + k_c v (counter-propagating geometry), then take
-moduli. Never average |H|.
+moduli. Never average |H|. Implemented in closed form by `rydsim.response`; the v = 0 bandwidth
+must not be reported for a vapor. The averaged |H| can dip through 3 dB and recover, so f_3dB is
+the FIRST crossing and is reported with the largest |H|/|H(0)| beyond it.
 
 **Consistency identity (mandatory self-check):** `|H(0)| = dP/dΩ` from steady-state finite
 difference, to <0.1%.

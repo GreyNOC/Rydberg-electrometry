@@ -21,8 +21,8 @@ import numpy as np
 
 from .constants import AU_DIPOLE, HBAR
 from .experiment import LadderConfig, superhet_transfer
-from .lindblad import LadderSystem, ibw_3db
 from .provenance import IntegrityError
+from .response import response_bandwidth
 from .superhet import (
     compression_point,
     min_detectable_field,
@@ -162,7 +162,8 @@ class Evaluation:
     f_vel: float | None = None               # velocity participation fraction
     tau_coh: float | None = None             # coherence time used for the SQL [s]
     below_sql: bool = False                  # technical noise under the SQL floor
-    ibw_hz: float | None = None              # instantaneous bandwidth [Hz]
+    ibw_hz: float | None = None              # first 3 dB point, Doppler-averaged [Hz]
+    ibw_revival: float | None = None         # max |H|/|H(0)| above ibw_hz
     e_lo: float | None = None                # optimal LO field [V/m]
     slope: float | None = None               # dP/dE [W/(V/m)]
     e_1db: float | None = None               # 1 dB compression [V/m]
@@ -385,18 +386,11 @@ def evaluate(design: SensorDesign, lo_points: int = 48,
         return Evaluation(design=design, feasible=False,
                           reason=f"evaluation failed: {exc}")
 
-    # instantaneous bandwidth from the OBE resolvent at the LO operating point
-    tau = 2 * np.pi
-    sys = LadderSystem(
-        omegas=[tau * design.probe_rabi_hz, tau * design.coupling_rabi_hz,
-                op.e_lo * e_to_omega],
-        deltas=[0.0, 0.0, 0.0],
-        decays=[0.0, cfg.gamma_e, cfg.gamma_r, cfg.gamma_rp],
-        dephasings=[0.0, 0.0, cfg.deph_r, cfg.deph_r],
-    )
+    # instantaneous bandwidth of the same Doppler-averaged ensemble the NEF
+    # above was computed from (spec 08 §2.3)
     try:
-        ibw = ibw_3db(sys, 3, delta_max=tau * 100e6) / tau
-    except (ValueError, np.linalg.LinAlgError) as exc:
+        bw = response_bandwidth(cfg, op.e_lo * e_to_omega)
+    except (IntegrityError, np.linalg.LinAlgError) as exc:
         return Evaluation(design=design, feasible=False,
                           reason=f"IBW extraction failed: {exc}")
 
@@ -430,7 +424,8 @@ def evaluate(design: SensorDesign, lo_points: int = 48,
     return Evaluation(
         design=design, feasible=True, nef=nef_total, nef_technical=op.nef,
         nef_sql=nef_sql, n_eff=n_eff, f_vel=f_vel, tau_coh=tau_coh,
-        below_sql=below_sql, ibw_hz=ibw, e_lo=op.e_lo,
+        below_sql=below_sql, ibw_hz=bw.f_3db_hz,
+        ibw_revival=bw.revival, e_lo=op.e_lo,
         slope=op.slope, e_1db=e_1db, dynamic_range_db=dr_db,
         noise_temp_k=t_eq, noise_figure_db=nf_db, rf_frequency_hz=f_rf,
         rf_sign=rf_sign, dipole_cm=dipole, confidence_taint=taint,
