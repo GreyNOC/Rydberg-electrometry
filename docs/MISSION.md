@@ -146,7 +146,8 @@ That paper is now at v6 (222.6 nV/cm/√Hz at 76.8 MHz), and 140.4/54.6 was neve
 its headline — it is one point of an internal Δ_c sweep. We were quoting an
 interior operating point as the state of the art.
 
-**3. There is no measured frontier at all.** The four papers that define the
+**3. There is no measured frontier at all.** *(Partly corrected 2026-12-23,
+below.)* The four papers that define the
 sensitivity axis (Sedlacek 2012, Jing 2020, Sci. Adv. 2024, Commun. Phys. 2026)
 **state no instantaneous bandwidth whatsoever**. Every paper that states an IBW
 comes from the bandwidth-engineering literature. The "trade-off" is therefore
@@ -157,3 +158,24 @@ Consequence for §2 of this document: the sensitivity–bandwidth fight is still
 the defining engineering problem, but it should be framed as **an open question
 rather than an established law** — and the first real measurement of the trade
 is a cheaper and more valuable target than beating either axis.
+
+---
+
+## Correction — 2026-12-23 (bandwidth without thermal motion)
+
+**1. The simulated trade law is retracted.** `d3-trade-law-v2` paired a
+sensitivity averaged over moving atoms with the bandwidth of motionless ones.
+With both averaged, coupling power does not buy bandwidth, and no trade
+exponent is claimed (`findings/d3-trade-law-v3-*`).
+
+**2. The NIST trade exponent is retracted.** The 0.15, and the statement that
+folklore overpredicts the penalty by 42x, followed from how the band edge was
+defined. The quotation in item 1 of the August correction is the authors' own
+and is unaffected.
+
+**3. One sensitivity paper does state a bandwidth.** Tu et al. (Sci. Adv. 2024,
+arXiv:2307.15617) reports 2.3 MHz beside 10.0 nV/cm/√Hz. The other three were
+not re-checked.
+
+The sensitivity–bandwidth relation therefore remains an open question, and
+this program currently holds no quantitative result on it.

@@ -1,3 +1,13 @@
+> **RETRACTED 2026-12-23: the exponent and the "42x" comparison.** The 0.158
+> is log(2)/log(80): the paper's definition of its band edge (NEF doubles)
+> over the ratio of that edge to a chosen 100 kHz starting point. The same
+> data give 0.10 from 10 kHz and 0.33 from 1 MHz. It describes how one fixed
+> sensor rolls off, not what a sensor redesigned for more bandwidth would pay,
+> so it neither measures the trade nor tests the NEF x IBW rule. Its agreement
+> with RydSim's 0.179 is also void: that number came from the error described
+> in `d3-trade-law-v2`. The values quoted from the paper, and its authors'
+> own conclusion, stand. Kept for the record.
+
 # Finding: First trade exponent for a Rydberg sensor measured within one apparatus: alpha = 0.15, reanalysed from Manchaiah et al. (NIST) — the folklore constant-product law overpredicts the bandwidth penalty by >= 42x
 
 *GreyNOC RydSim 0.2.0 · 2026-08-11T21:21:56+00:00 · config `8ccdcf36427aa93a` · python 3.11.9 / Windows 10*

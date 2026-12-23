@@ -1,3 +1,13 @@
+> **RETRACTED 2026-12-23.** The NEF here is averaged over the moving atoms of
+> the vapor, but the bandwidth beside it was computed for the zero-velocity
+> atoms alone, contrary to spec 08 ยง2.3. With both averaged, the first 3 dB
+> point is 1.7-5.6 MHz for coupling up to 169 MHz, not 56-91 MHz, and it does
+> not grow with coupling power. The exponents, "bandwidth is nearly free", and
+> IBW ~ Omega_c^1.00 are withdrawn. The "feasibility edge" near 90 MHz was the
+> 100 MHz limit of the bandwidth search, not physics. The NEF values also
+> predate the 2.40x absorption correction. Superseded by `d3-trade-law-v3`.
+> Kept for the record.
+
 # Finding: D3 v2: sensitivity-bandwidth trade on Rb-87 nD5/2, measured INSIDE the transfer-chain validity regime — the trade is far weaker than the retracted v1 claimed
 
 *GreyNOC RydSim 0.1.0 ท 2026-08-11T00:17:36+00:00 ท config `6f7f20848dca40a1` ท python 3.11.9 / Windows 10*

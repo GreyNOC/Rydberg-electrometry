@@ -25,7 +25,7 @@ budgets.
   E = ħΩ/d with uncertainty budget.
 - **Superheterodyne receiver** — LO-point optimization on the atomic
   transfer curve, shot/RIN/detector noise budgets, NEF, first-principles
-  instantaneous bandwidth from the OBE resolvent transfer function H(δ),
+  instantaneous bandwidth from the Doppler-averaged transfer function H(δ),
   SQL (both published conventions), noise temperature / noise figure.
 - **Co-site interference (T3)** — a weak hidden signal beside a strong
   co-channel interferer: phase-averaged desensitization, blocking levels,
@@ -74,6 +74,7 @@ src/rydsim/
   eit.py          analytic weak-probe chi; converged Doppler averaging
   doppler.py      thermal-vapor helpers + Lindblad cross-validation path
   spectroscopy.py AT-splitting extraction, EIT linewidth measurement
+  response.py     Doppler-averaged beat response H(δ) and 3 dB bandwidth
   superhet.py     transduction, noise budgets, NEF, SQL, T_eq/NF
   cosite.py       T3: desensitization, hidden-signal floor, interferer spurs
   floquet.py      two-tone harmonic balance: interferers at any offset
